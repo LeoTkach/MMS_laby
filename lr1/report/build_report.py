@@ -19,13 +19,13 @@ def gap():
 
 def h(text, first=False):
     b.add_gap()
-    b.add_paragraph(text, kind="center" if first else "body", page_break_before=first, keep_with_next=True)
+    b.add_paragraph(text, kind="center" if first else "body", bold=True, page_break_before=first, keep_with_next=True)
     b.add_gap()
 
 
 def sub(text):
     b.add_gap()
-    b.add_paragraph(text, keep_with_next=True)
+    b.add_paragraph(text, bold=True, keep_with_next=True)
 
 
 def p(text, **kw):
@@ -55,7 +55,7 @@ add_title_page(b, TitlePageConfig(
 b.start_body()
 
 h("1 ОБРОБКА ЗВУКОВОЇ ІНФОРМАЦІЇ ПРОГРАМНИМИ ЗАСОБАМИ", first=True)
-p("1.1 Мета роботи", keep_with_next=True)
+p("1.1 Мета роботи", bold=True, keep_with_next=True)
 p("Навчитися записувати та редагувати звук: прибирати шум і кліпування, вирізати зайве, накладати "
   "фонову музику, робити цикл, ділити запис на доріжки та експортувати результат.")
 
@@ -253,7 +253,7 @@ for i, (q, a) in enumerate(QA, 1):
     p(a)
 
 h("ДОДАТОК А", first=True)
-b.add_paragraph("Скрипт обробки process.sh", kind="center")
+b.add_paragraph("Скрипт обробки process.sh", kind="center", bold=True)
 b.add_code((LR1 / "process.sh").read_text(encoding="utf-8"))
 
 b.save(OUT)
