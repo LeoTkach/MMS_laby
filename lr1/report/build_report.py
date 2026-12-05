@@ -1,15 +1,9 @@
 #!/usr/bin/env python3
-"""Звіт з ЛР1 «Мультимедіа-системи»: збирається бібліотекою zvit (DOCX → PDF)."""
+"""Звіт ЛР1 «Мультимедіа-системи» (zvit >= 0.2: DOCX + PDF)."""
 
 from pathlib import Path
 
-from docx.enum.table import WD_TABLE_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.oxml import OxmlElement
-from docx.oxml.ns import qn
-from docx.shared import Cm, Pt
 from zvit import ReviewerInfo, StudentInfo, TitlePageConfig, ZvitBuilder, add_title_page, convert_docx_to_pdf
-from zvit.formatting import set_run_font, set_table_width
 
 HERE = Path(__file__).resolve().parent
 LR1 = HERE.parent
@@ -17,42 +11,25 @@ FIG = LR1 / "figures"
 OUT = HERE / "ЛР1_ММС_Ткач_Л.docx"
 
 b = ZvitBuilder()
-S = b.style
-
-
-LAST = "gap"  # тип останнього блоку: gap | text | figure | table
 
 
 def gap():
-    """Один порожній рядок; два поспіль не ставимо."""
-    global LAST
-    if LAST != "gap":
-        b.add_gap()
-        LAST = "gap"
+    b.add_gap()
 
 
 def h(text, first=False):
-    global LAST
-    gap()
-    b.add_paragraph(text, kind="center" if first else "body", bold=False,
-                    page_break_before=first, keep_with_next=True)
-    LAST = "text"
-    gap()
+    b.add_gap()
+    b.add_paragraph(text, kind="center" if first else "body", page_break_before=first, keep_with_next=True)
+    b.add_gap()
 
 
 def sub(text):
-    global LAST
-    gap()
+    b.add_gap()
     b.add_paragraph(text, keep_with_next=True)
-    LAST = "text"
 
 
 def p(text, **kw):
-    global LAST
-    if LAST in ("figure", "table"):
-        gap()
     b.add_paragraph(text, **kw)
-    LAST = "text"
 
 
 def bullets(items):
@@ -61,56 +38,13 @@ def bullets(items):
 
 
 def fig(name, caption):
-    """Рисунок: порожній рядок перед ним, якщо попередній блок рисунок або таблиця."""
-    global LAST
-    if LAST in ("figure", "table"):
-        gap()
     b.add_figure(FIG / name, caption)
-    LAST = "figure"
-
-
-def repeat_header(row):
-    """Рядок-заголовок повторюється на кожній сторінці, якщо таблиця переноситься."""
-    tr_pr = row._tr.get_or_add_trPr()
-    for tag in ("w:tblHeader", "w:cantSplit"):
-        el = OxmlElement(tag)
-        el.set(qn("w:val"), "true")
-        tr_pr.append(el)
 
 
 def table(caption, rows, widths=None):
-    """Таблиця з відступом від тексту/рисунка до і після, шапка повторюється при переносі."""
-    global LAST
-    gap()
-    b.add_paragraph(caption, kind="title_left", keep_with_next=True)
-    t = b.doc.add_table(rows=len(rows), cols=len(rows[0]))
-    t.style = "Table Grid"
-    t.alignment = WD_TABLE_ALIGNMENT.CENTER
-    for r, row in enumerate(rows):
-        for c, val in enumerate(row):
-            cell = t.cell(r, c)
-            para = cell.paragraphs[0]
-            para.paragraph_format.space_after = Pt(0)
-            para.paragraph_format.first_line_indent = Pt(0)
-            if r == 0:
-                para.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            run = para.add_run(str(val))
-            set_run_font(run, S, size=Pt(12), bold=(r == 0))
-    repeat_header(t.rows[0])
-    if widths:
-        t.autofit = False
-        set_table_width(t, Cm(sum(widths)))
-        for c, w in enumerate(widths):
-            t.columns[c].width = Cm(w)
-            for r in range(len(rows)):
-                t.cell(r, c).width = Cm(w)
-    if b._layout:
-        b._layout.note_lines(len(rows) * 2 + 1)
-    LAST = "table"
-    gap()
+    b.add_table(rows, caption, widths_cm=widths)
 
 
-# ---------------- Титульна сторінка ----------------
 add_title_page(b, TitlePageConfig(
     report_kind="з лабораторної роботи №1",
     discipline="з дисципліни «Мультимедіа-системи»",
@@ -120,7 +54,6 @@ add_title_page(b, TitlePageConfig(
 
 b.start_body()
 
-# ---------------- 1 ----------------
 h("1 ОБРОБКА ЗВУКОВОЇ ІНФОРМАЦІЇ ПРОГРАМНИМИ ЗАСОБАМИ", first=True)
 p("1.1 Мета роботи", keep_with_next=True)
 p("Навчитися записувати та редагувати звук: прибирати шум і кліпування, вирізати зайве, накладати "
@@ -233,7 +166,7 @@ table("Таблиця 1.4 - Готовий файл", [
     ["Файл", "Формат", "Тривалість", "Розмір", "Гучність", "Пік"],
     ["LR1_final.mp3", "MP3 CBR 192 кбіт/с", "30,55 с", "717 КБ", "−16,3 LUFS", "−3,3 дБFS"],
     ["06_mix.wav", "PCM 16 біт", "30,55 с", "5 728 КБ", "−16,3 LUFS", "−3,3 дБFS"],
-], widths=[3.4, 3.6, 2.4, 2.4, 2.6, 2.4])
+], widths=[3.4, 3.3, 2.6, 2.2, 2.7, 2.3])
 p("MP3 займає у 8 разів менше місця, ніж такий самий WAV.")
 
 sub("1.9 Звуковий цикл (пункти 10–11)")
@@ -267,7 +200,6 @@ p("Фонову музику довелося опустити приблизн�
   "краях вирізаних шматків і циклу на стиках чути клацання.")
 p("MP3 з бітрейтом 192 кбіт/с займає 717 КБ, а WAV тієї ж тривалості 5 728 КБ, тобто у 8 разів більше.")
 
-# ---------------- Контрольні питання ----------------
 h("2 ВІДПОВІДІ НА КОНТРОЛЬНІ ПИТАННЯ", first=True)
 QA = [
     ("Для чого призначена система Adobe Audition 26.5?",
@@ -316,11 +248,10 @@ QA = [
 ]
 for i, (q, a) in enumerate(QA, 1):
     if i > 1:
-        gap()  # порожній рядок між питаннями
+        gap()
     p(f"{i}. {q}", bold=True, keep_with_next=True)
     p(a)
 
-# ---------------- Додаток ----------------
 h("ДОДАТОК А", first=True)
 b.add_paragraph("Скрипт обробки process.sh", kind="center")
 b.add_code((LR1 / "process.sh").read_text(encoding="utf-8"))

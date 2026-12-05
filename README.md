@@ -8,7 +8,7 @@
 
 ## ЛР1
 - `lr1/process.sh` — обробка аудіо (FFmpeg): очищення, редагування, врізка, фонова музика, цикл, розбиття на доріжки.
-- `lr1/report/build_report.py` — збірка звіту DOCX/PDF бібліотекою [zvit](https://github.com/LeoTkach/zvit).
+- `lr1/report/build_report.py` — збірка звіту DOCX/PDF бібліотекою [zvit](https://github.com/LeoTkach/zvit) >= 0.2.
 - `lr1/output/LR1_final.mp3` — підсумковий файл для здачі.
 
 Фонова музика (`lr1/input/vivaldi_spring.flac`) не входить у репозиторій — береться з матеріалів курсу (Google Диск, ПЗ №2).
