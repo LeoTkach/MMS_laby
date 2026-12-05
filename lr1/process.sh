@@ -1,5 +1,5 @@
 #!/bin/zsh
-# ЛР1 — обробка звукової інформації (аналог кроків Audacity, виконано через FFmpeg)
+# ЛР1: обробка звукової інформації (аналог кроків Audacity, виконано через FFmpeg)
 # Запуск: zsh process.sh
 set -e
 cd "${0:A:h}"
@@ -59,13 +59,13 @@ FF -i $OUT/04_voice_edited.wav -i $OUT/05_music_bed.wav -filter_complex \
     "[0:a]adelay=${INTRO}s:all=1,aformat=channel_layouts=stereo,apad[v];[v][1:a]amix=inputs=2:duration=shortest:normalize=0,volume=1dB,alimiter=limit=0.89:level=false[m]" \
     -map "[m]" -ar 48000 -c:a pcm_s16le $OUT/06_mix.wav
 
-# 9. Експорт підсумкового файлу (для здачі в Moodle — MP3)
+# 9. Експорт підсумкового файлу (для здачі в Moodle, MP3)
 FF -i $OUT/06_mix.wav -c:a libmp3lame -b:a 192k -id3v2_version 3 \
-    -metadata title="ЛР1 ММС — оповідь з фоновою музикою" -metadata artist="Ткач Л. Я., ПЗПІ-23-5" \
+    -metadata title="ЛР1 ММС, оповідь з фоновою музикою" -metadata artist="Ткач Л. Я., ПЗПІ-23-5" \
     $OUT/LR1_final.mp3
 
 # 10–11. Звуковий цикл: музична фраза Вівальді, повторена 4 рази.
-#        На межах фрагмента — мікро-фейди 5 мс, щоб на стиках не було клацань
+#        На межах фрагмента мікро-фейди 5 мс, щоб на стиках не було клацань
 #        (аналог прив'язки до точки перетину нуля в Audacity)
 FF -ss 0.53 -t 4.15 -i $IN/vivaldi_spring.flac -ar 48000 \
     -af "afade=t=in:d=0.005,afade=t=out:st=4.145:d=0.005" -c:a pcm_s16le $OUT/loop_segment.wav
