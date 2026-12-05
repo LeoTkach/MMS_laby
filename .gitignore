@@ -1,0 +1,7 @@
+# Матеріали курсу з Moodle/Drive — не наші, не комітимо
+materials/
+# Важкі проміжні та вихідні аудіо (відтворюються скриптом process.sh)
+*.wav
+lr1/input/*.flac
+.DS_Store
+__pycache__/
