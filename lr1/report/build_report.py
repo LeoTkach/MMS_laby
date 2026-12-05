@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Звіт ЛР1 «Мультимедіа-системи» (zvit >= 0.2: DOCX + PDF)."""
+"""Звіт ЛР1 «Мультимедіа-системи» (zvit >= 0.3: DOCX + PDF)."""
 
 from pathlib import Path
 
@@ -17,15 +17,12 @@ def gap():
     b.add_gap()
 
 
-def h(text, first=False):
-    b.add_gap()
-    b.add_paragraph(text, kind="center" if first else "body", bold=True, page_break_before=first, keep_with_next=True)
-    b.add_gap()
+def h(text):
+    b.add_heading(text)
 
 
 def sub(text):
-    b.add_gap()
-    b.add_paragraph(text, bold=True, keep_with_next=True)
+    b.add_heading(text, level=2)
 
 
 def p(text, **kw):
@@ -54,8 +51,8 @@ add_title_page(b, TitlePageConfig(
 
 b.start_body()
 
-h("1 ОБРОБКА ЗВУКОВОЇ ІНФОРМАЦІЇ ПРОГРАМНИМИ ЗАСОБАМИ", first=True)
-p("1.1 Мета роботи", bold=True, keep_with_next=True)
+h("1 ОБРОБКА ЗВУКОВОЇ ІНФОРМАЦІЇ ПРОГРАМНИМИ ЗАСОБАМИ")
+sub("1.1 Мета роботи")
 p("Навчитися записувати та редагувати звук: прибирати шум і кліпування, вирізати зайве, накладати "
   "фонову музику, робити цикл, ділити запис на доріжки та експортувати результат.")
 
@@ -200,7 +197,7 @@ p("Фонову музику довелося опустити приблизн�
   "краях вирізаних шматків і циклу на стиках чути клацання.")
 p("MP3 з бітрейтом 192 кбіт/с займає 717 КБ, а WAV тієї ж тривалості 5 728 КБ, тобто у 8 разів більше.")
 
-h("2 ВІДПОВІДІ НА КОНТРОЛЬНІ ПИТАННЯ", first=True)
+h("2 ВІДПОВІДІ НА КОНТРОЛЬНІ ПИТАННЯ")
 QA = [
     ("Для чого призначена система Adobe Audition 26.5?",
      "Для запису, редагування і зведення звуку. Програма працює з моно, стерео і багатодоріжковими "
@@ -252,7 +249,7 @@ for i, (q, a) in enumerate(QA, 1):
     p(f"{i}. {q}", bold=True, keep_with_next=True)
     p(a)
 
-h("ДОДАТОК А", first=True)
+h("ДОДАТОК А")
 b.add_paragraph("Скрипт обробки process.sh", kind="center", bold=True)
 b.add_code((LR1 / "process.sh").read_text(encoding="utf-8"))
 
