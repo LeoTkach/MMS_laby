@@ -5,3 +5,7 @@ materials/
 lr1/input/*.flac
 .DS_Store
 __pycache__/
+# ЛР2: середовище та ваги моделей (завантажуються окремо, див. README)
+lr2/.venv/
+lr2/models/
+lr2/output/frame_*.jpg

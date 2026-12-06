@@ -1,0 +1,77 @@
+{
+ "cats.jpg": {
+  "time": 0.08674558300117496,
+  "top5": [
+   [
+    "tabby",
+    78.91
+   ],
+   [
+    "tiger cat",
+    14.31
+   ],
+   [
+    "Egyptian cat",
+    6.66
+   ],
+   [
+    "lynx",
+    0.04
+   ],
+   [
+    "remote control",
+    0.01
+   ]
+  ]
+ },
+ "bicycle.jpg": {
+  "time": 0.026172208003117703,
+  "top5": [
+   [
+    "mountain bike",
+    58.26
+   ],
+   [
+    "moped",
+    19.31
+   ],
+   [
+    "bicycle-built-for-two",
+    12.64
+   ],
+   [
+    "unicycle",
+    3.99
+   ],
+   [
+    "disk brake",
+    3.3
+   ]
+  ]
+ },
+ "kitchen.jpg": {
+  "time": 0.02599437499884516,
+  "top5": [
+   [
+    "drum",
+    9.84
+   ],
+   [
+    "gong",
+    6.83
+   ],
+   [
+    "restaurant",
+    5.6
+   ],
+   [
+    "violin",
+    4.17
+   ],
+   [
+    "lab coat",
+    4.04
+   ]
+  ]
+ }
+}

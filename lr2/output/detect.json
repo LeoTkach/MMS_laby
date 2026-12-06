@@ -1,0 +1,232 @@
+{
+ "yolo": {
+  "living_room.jpg": {
+   "30": {
+    "n": 11,
+    "time": 0.1412884579913225,
+    "counts": {
+     "person": 1,
+     "chair": 4,
+     "pottedplant": 1,
+     "tvmonitor": 2,
+     "clock": 1,
+     "vase": 2
+    }
+   },
+   "50": {
+    "n": 11,
+    "time": 0.1127987500076415,
+    "counts": {
+     "person": 1,
+     "chair": 4,
+     "pottedplant": 1,
+     "tvmonitor": 2,
+     "clock": 1,
+     "vase": 2
+    }
+   },
+   "70": {
+    "n": 10,
+    "time": 0.11143566700047813,
+    "counts": {
+     "person": 1,
+     "chair": 3,
+     "pottedplant": 1,
+     "tvmonitor": 2,
+     "clock": 1,
+     "vase": 2
+    }
+   },
+   "90": {
+    "n": 10,
+    "time": 0.11195954200229608,
+    "counts": {
+     "person": 1,
+     "chair": 3,
+     "pottedplant": 1,
+     "tvmonitor": 2,
+     "clock": 1,
+     "vase": 2
+    }
+   },
+   "95": {
+    "n": 10,
+    "time": 0.11917420900135767,
+    "counts": {
+     "person": 1,
+     "chair": 3,
+     "pottedplant": 1,
+     "tvmonitor": 2,
+     "clock": 1,
+     "vase": 2
+    }
+   }
+  },
+  "street.jpg": {
+   "30": {
+    "n": 4,
+    "time": 0.11394004100293387,
+    "counts": {
+     "person": 3,
+     "traffic light": 1
+    }
+   },
+   "50": {
+    "n": 4,
+    "time": 0.19180345900531393,
+    "counts": {
+     "person": 3,
+     "traffic light": 1
+    }
+   },
+   "70": {
+    "n": 4,
+    "time": 0.12492583401035517,
+    "counts": {
+     "person": 3,
+     "traffic light": 1
+    }
+   },
+   "90": {
+    "n": 4,
+    "time": 0.11436666699592024,
+    "counts": {
+     "person": 3,
+     "traffic light": 1
+    }
+   },
+   "95": {
+    "n": 4,
+    "time": 0.13964983299956657,
+    "counts": {
+     "person": 3,
+     "traffic light": 1
+    }
+   }
+  },
+  "kitchen.jpg": {
+   "30": {
+    "n": 6,
+    "time": 0.13897695801279042,
+    "counts": {
+     "person": 1,
+     "cup": 1,
+     "spoon": 1,
+     "bowl": 2,
+     "sink": 1
+    }
+   },
+   "50": {
+    "n": 6,
+    "time": 0.18343216700304765,
+    "counts": {
+     "person": 1,
+     "cup": 1,
+     "spoon": 1,
+     "bowl": 2,
+     "sink": 1
+    }
+   },
+   "70": {
+    "n": 6,
+    "time": 0.14709391599171795,
+    "counts": {
+     "person": 1,
+     "cup": 1,
+     "spoon": 1,
+     "bowl": 2,
+     "sink": 1
+    }
+   },
+   "90": {
+    "n": 4,
+    "time": 0.13816879199293908,
+    "counts": {
+     "person": 1,
+     "bowl": 2,
+     "sink": 1
+    }
+   },
+   "95": {
+    "n": 4,
+    "time": 0.18865883300895803,
+    "counts": {
+     "person": 1,
+     "bowl": 2,
+     "sink": 1
+    }
+   }
+  },
+  "bicycle.jpg": {
+   "30": {
+    "n": 10,
+    "time": 0.15810629200132098,
+    "counts": {
+     "bicycle": 1,
+     "car": 7,
+     "truck": 1,
+     "traffic light": 1
+    }
+   },
+   "50": {
+    "n": 10,
+    "time": 0.1344781670049997,
+    "counts": {
+     "bicycle": 1,
+     "car": 7,
+     "truck": 1,
+     "traffic light": 1
+    }
+   },
+   "70": {
+    "n": 10,
+    "time": 0.1444022500072606,
+    "counts": {
+     "bicycle": 1,
+     "car": 7,
+     "truck": 1,
+     "traffic light": 1
+    }
+   },
+   "90": {
+    "n": 8,
+    "time": 0.1299130000115838,
+    "counts": {
+     "bicycle": 1,
+     "car": 6,
+     "traffic light": 1
+    }
+   },
+   "95": {
+    "n": 7,
+    "time": 0.12136629199085291,
+    "counts": {
+     "bicycle": 1,
+     "car": 5,
+     "traffic light": 1
+    }
+   }
+  }
+ },
+ "models": {
+  "TinyYOLOv3": {
+   "avg_time": 0.025237635247322032,
+   "objects": 16
+  },
+  "YOLOv3": {
+   "avg_time": 0.22421408374793828,
+   "objects": 31
+  },
+  "RetinaNet": {
+   "avg_time": 0.8452403650007909,
+   "objects": 32
+  }
+ },
+ "custom": {
+  "image": "street.jpg",
+  "n": 3,
+  "names": [
+   "person"
+  ]
+ }
+}
